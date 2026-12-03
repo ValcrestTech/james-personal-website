@@ -40,8 +40,7 @@
 
 <svelte:head>
 	<meta name="author" content={site.name} />
-	<meta name="theme-color" content="#ebeae6" media="(prefers-color-scheme: light)" />
-	<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+	<meta name="theme-color" content="#ebeae6" />
 	<link rel="icon" href={favicon} />
 </svelte:head>
 

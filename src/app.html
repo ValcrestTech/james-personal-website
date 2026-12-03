@@ -5,7 +5,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
 		<script>
-			// Pick light/dark before the page paints, so it never flashes the wrong colours.
+			// Light by default; dark only if the visitor switched to it themselves.
+			// Runs before the page paints, so it never flashes the wrong colours.
 			(function () {
 				var d = document.documentElement;
 				d.classList.add('js');
@@ -13,8 +14,7 @@
 				try {
 					saved = localStorage.getItem('theme');
 				} catch (e) {}
-				var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-				d.dataset.theme = dark ? 'dark' : 'light';
+				d.dataset.theme = saved === 'dark' ? 'dark' : 'light';
 			})();
 		</script>
 		%sveltekit.head%
