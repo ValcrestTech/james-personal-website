@@ -276,7 +276,7 @@
 	/* ---- portrait ---- */
 	.visual {
 		justify-self: center;
-		width: min(500px, 38vw, 64svh);
+		width: min(540px, 40vw, 68svh);
 	}
 
 	/* ---- scroll hint ---- */

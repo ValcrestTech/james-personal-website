@@ -9,20 +9,20 @@
 	/*
 	 * The portrait's outline (in a 0–1 box): a tilted egg with a few soft waves along its edge.
 	 */
-	const POINTS = 10;
-	// sized so even the biggest ripple stays inside the box (otherwise the edge gets cut flat)
+	const POINTS = 12;
+	// big enough to clear the top of his hair, small enough that the edge never gets cut flat
 	const cx = 0.52;
-	const cy = 0.52;
-	const long = 0.44; // half-length along the tilt
-	const short = 0.39; // half-width across it
-	const tilt = (-55 * Math.PI) / 180;
+	const cy = 0.51;
+	const long = 0.49; // half-length along the tilt
+	const short = 0.45; // half-width across it
+	const tilt = (-80 * Math.PI) / 180;
 
 	function radius(angle: number, t: number) {
 		const d = angle - tilt;
 		const egg =
 			(long * short) / Math.sqrt((short * Math.cos(d)) ** 2 + (long * Math.sin(d)) ** 2);
 		// two ripples travelling round the edge in opposite directions
-		return egg * (1 + 0.05 * Math.sin(3 * angle + t) + 0.035 * Math.sin(2 * angle - 2 * t + 1));
+		return egg * (1 + 0.035 * Math.sin(3 * angle + t) + 0.025 * Math.sin(2 * angle - 2 * t + 1));
 	}
 
 	function outline(t: number) {
@@ -161,8 +161,8 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		object-position: 50% 24%;
-		transform: translateX(4%) scale(1.08);
+		object-position: 50% 0%;
+		transform: translateX(2%) scale(1.02);
 		filter: grayscale(1) contrast(1.08) brightness(1.04);
 		transition:
 			filter 1.4s var(--ease),
@@ -171,6 +171,6 @@
 
 	.portrait:hover .blob img {
 		filter: grayscale(0.15) contrast(1.04) brightness(1.02);
-		transform: translateX(4%) scale(1.12);
+		transform: translateX(2%) scale(1.05);
 	}
 </style>

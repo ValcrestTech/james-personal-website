@@ -62,7 +62,7 @@
 
 	.visual {
 		justify-self: center;
-		width: min(420px, 34vw);
+		width: min(460px, 37vw);
 		color: var(--ink);
 	}
 
