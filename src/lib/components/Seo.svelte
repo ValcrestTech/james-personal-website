@@ -1,0 +1,27 @@
+<script lang="ts">
+	/** Browser-tab title, search-result description and link-preview details for one page. */
+	import { page } from '$app/state';
+	import portrait from '#lib/assets/portrait.jpg';
+	import { site } from '#lib/content.ts';
+
+	type Props = { title: string; description: string; noindex?: boolean };
+	let { title, description, noindex = false }: Props = $props();
+
+	const url = $derived(new URL(page.url.pathname, site.url).href);
+	const image = new URL(portrait, site.url).href;
+</script>
+
+<svelte:head>
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href={url} />
+	{#if noindex}<meta name="robots" content="noindex" />{/if}
+
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={site.name} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={url} />
+	<meta property="og:image" content={image} />
+	<meta name="twitter:card" content="summary" />
+</svelte:head>
