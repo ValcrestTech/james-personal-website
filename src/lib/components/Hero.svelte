@@ -100,22 +100,6 @@
 			<PortraitBlob priority />
 		</div>
 	</div>
-
-	<a class="scroll rise" style="--d: 900ms" href="#work">
-		<span class="ring">
-			<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-				<path
-					d="M12 5v13M6.5 12.5 12 18l5.5-5.5"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.4"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				/>
-			</svg>
-		</span>
-		<span class="scroll-text">Scroll<br />to explore</span>
-	</a>
 </section>
 
 <style>
@@ -279,60 +263,7 @@
 		width: min(540px, 40vw, 68svh);
 	}
 
-	/* ---- scroll hint ---- */
-	.scroll {
-		position: absolute;
-		left: var(--gutter);
-		bottom: clamp(96px, 15vh, 150px);
-		display: flex;
-		align-items: center;
-		gap: 22px;
-		color: var(--ink-2);
-	}
-
-	.ring {
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		border-radius: 50%;
-		border: 1px solid var(--line-strong);
-		transition: background-color 0.4s var(--ease);
-	}
-
-	.ring svg {
-		animation: bob 2.6s var(--ease) infinite;
-	}
-
-	.scroll:hover .ring {
-		background: var(--chip-strong);
-	}
-
-	.scroll-text {
-		font-size: 0.64rem;
-		line-height: 1.7;
-		letter-spacing: 0.32em;
-		text-transform: uppercase;
-		color: var(--muted);
-	}
-
-	@keyframes bob {
-		0%,
-		100% {
-			transform: translateY(-2px);
-		}
-		50% {
-			transform: translateY(3px);
-		}
-	}
-
 	/* ---- smaller screens ---- */
-	@media (max-height: 820px) {
-		.scroll {
-			display: none;
-		}
-	}
-
 	@media (max-width: 960px) {
 		.hero {
 			min-height: 0;
@@ -350,10 +281,6 @@
 
 		.visual {
 			width: min(400px, 78vw);
-		}
-
-		.scroll {
-			display: none;
 		}
 
 		.dune {
