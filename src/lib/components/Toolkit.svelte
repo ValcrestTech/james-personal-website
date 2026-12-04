@@ -121,8 +121,8 @@
 
 	.cols {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: clamp(24px, 3vw, 48px);
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: clamp(20px, 2.4vw, 40px);
 		margin-top: clamp(44px, 5vw, 70px);
 	}
 
@@ -175,6 +175,13 @@
 		height: clamp(90px, 12vw, 190px);
 		transform-origin: 50% 100%;
 		animation: swell-y 11s ease-in-out infinite alternate;
+	}
+
+	@media (max-width: 1180px) {
+		.cols {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			row-gap: 44px;
+		}
 	}
 
 	@media (max-width: 960px) {

@@ -159,8 +159,9 @@
 	}
 
 	h1 {
-		font-size: clamp(3.3rem, min(6.9vw, 11.6svh), 7.4rem);
-		line-height: 0.98;
+		font-size: clamp(3rem, min(5.6vw, 9.6svh), 6.2rem);
+		line-height: 1;
+		text-wrap: balance;
 	}
 
 	h1 span {

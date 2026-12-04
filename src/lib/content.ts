@@ -3,7 +3,8 @@
  * Change the words here and the whole site updates.
  *
  * Wrap words in *stars* to show them in italics, e.g. 'The *Bakhit* Framework'.
- * Lines marked DRAFT were written for the site, not taken from the resume — check them.
+ * Lines marked PLAN come from the Visibility Plan drafts (Dec 2026).
+ * Lines marked DRAFT were written for the site and still need James's approval.
  */
 
 export const site = {
@@ -26,16 +27,19 @@ export const site = {
 	crd: '7875097',
 	brokercheck: 'https://brokercheck.finra.org/individual/summary/7875097',
 
+	// PLAN
 	headline: {
-		line1: 'Raising capital', // DRAFT
-		line2: 'with care' // DRAFT — shown in italics
+		line1: 'Capital to grow.',
+		line2: 'A market to grow into.' // shown in italics
 	},
-	focus: ['Energy', 'Renewables', 'Defense', 'Critical Minerals'],
+	// PLAN — the spaced-out words under the headline, and the scrolling band on Home
+	focus: ['Energy', 'Data Centers', 'Water', 'Defense'],
+	// PLAN
 	intro:
-		'Registered Representative at Entoro Securities in Houston, working on private placements for growth-stage companies.',
+		'We at Entoro raise capital for US companies whose technology fits what the Gulf is investing in, and help them grow into the region.',
 
 	description:
-		'James Bakhit is a Registered Representative at Entoro Securities, LLC in Houston, TX, working on private placements for growth-stage companies in energy, renewables, defense and critical minerals.'
+		'James Bakhit, Registered Representative at Entoro Securities in Houston. Capital and Gulf growth for US energy, data center, water and defense companies.'
 };
 
 /**
@@ -61,8 +65,9 @@ export const nav = [
 export const pages = {
 	home: {
 		title: 'James Bakhit | Registered Representative, Entoro Securities',
+		// PLAN
 		description:
-			'James Bakhit is a Registered Representative at Entoro Securities in Houston, working on private placements for growth-stage companies.'
+			'James Bakhit, Registered Representative at Entoro Securities in Houston. Capital and Gulf growth for US energy, data center, water and defense companies.'
 	},
 	about: {
 		title: 'About James Bakhit | Entoro Securities, Houston',
@@ -89,11 +94,12 @@ export const disclosures = {
 };
 
 export const work = {
-	heading: 'Private capital for *growth-stage* companies.',
+	label: 'What we do', // PLAN
+	heading: 'Capital and *a Gulf market* for US companies.', // PLAN
 	// the ring graphic beside the heading
 	glance: {
 		label: 'Private placements',
-		figure: '$5M–$50M',
+		figure: '$20M to $150M', // PLAN
 		detail: 'Reg D 506(b) · 506(c) · Reg S'
 	},
 	facts: [
@@ -102,25 +108,27 @@ export const work = {
 		{ label: 'Since', value: 'December 2024' },
 		{ label: 'Based', value: 'Houston, TX' }
 	],
+	// PLAN — the four numbered rows
 	practice: [
 		{
-			title: 'Private placements',
+			title: 'Need first',
 			summary:
-				'Raises of $5M to $50M under Reg D 506(b), 506(c) and Reg S for growth-stage companies in energy, renewables, defense and critical minerals.'
+				'We start with what the Gulf is investing in: power and cooling in extreme heat, water, cleaner oil and gas, and security.'
 		},
 		{
-			title: 'Due diligence',
-			summary: 'Close review of issuer business plans, financial models and offering documents.'
+			title: 'Find',
+			summary:
+				'City by city, we look for US companies with proven technology that fits. Houston came first, then San Diego, then the rest of the country.'
 		},
 		{
-			title: 'Investor materials',
+			title: 'Raise',
 			summary:
-				'Executive summaries, one-pagers and data rooms, prepared for firm compliance review before use.'
+				'Private placements of $20M to $150M under Reg D and Reg S, with investors from 30+ countries, including the Gulf through our Dubai (DIFC) presence. Every investor document goes through firm compliance review before use.'
 		},
 		{
-			title: 'Engagement to launch',
+			title: 'Grow',
 			summary:
-				"Working with the firm's Managing Partner, compliance and operations teams on engagements, background checks and offering launch."
+				"With our partners in the region, we work toward each company's first Gulf order. A first order is proof that makes the next raise easier."
 		}
 	]
 };
@@ -149,12 +157,18 @@ export const toolkit = [
 		title: 'Compliance',
 		items: ['Reg D 506(b) and 506(c)', 'Reg S', 'FINRA Rules 2210, 2040, 3270 and 3280']
 	},
+	// PLAN
+	{
+		title: 'Cross-border',
+		items: [
+			'Reg S offerings',
+			'Gulf investors through our Dubai (DIFC) presence',
+			'Market entry in the Gulf'
+		]
+	},
 	{
 		title: 'Tools',
-		items: [
-			'An AI deal workflow built on Claude, with custom skills for new-deal analysis, call scripts and investor materials',
-			'Otter, SharePoint, Microsoft 365'
-		]
+		items: ['Otter, SharePoint, Microsoft 365']
 	}
 ];
 
@@ -165,7 +179,7 @@ export const writing = {
 		{
 			numeral: 'I',
 			title: 'Capital raising',
-			summary: 'How a raise comes together — from the first conversation to a launched offering.' // DRAFT
+			summary: 'How a raise comes together, from the first conversation to a launched offering.' // PLAN
 		},
 		{
 			numeral: 'II',
@@ -176,9 +190,9 @@ export const writing = {
 };
 
 export const about = {
-	// DRAFT
+	// PLAN
 	statement:
-		'I work with growth-stage companies raising private capital in *energy, renewables, defense and critical minerals* — reading the plan closely, testing the model, and making sure every document is clear and reviewed before anyone sees it.',
+		'We at Entoro find US companies whose technology fits what the Gulf is investing in, raise the capital they need, and help them grow into the region. My part: reading the plan closely, testing the model, and making sure every document is clear and reviewed before anyone sees it.',
 	columns: [
 		{
 			title: 'Licenses',
@@ -212,7 +226,7 @@ export const about = {
 export const contact = {
 	heading: "Let's talk about *what you're building.*", // DRAFT — footer call-to-action
 	pageTitle: "Let's *talk.*", // DRAFT
-	lede: "Send a note about what you're building, and James will get back to you.", // DRAFT
+	lede: "Send a note about what you're building and where you want to grow, and James will get back to you.", // PLAN
 	formNote:
 		"Please don't include account numbers or other sensitive details. Messages go to James's Entoro email and may be reviewed and kept by the firm."
 };

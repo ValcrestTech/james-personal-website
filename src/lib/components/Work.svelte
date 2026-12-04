@@ -29,7 +29,7 @@
 		<div class="head">
 			<div>
 				<p class="eyebrow reveal" use:reveal>
-					<span class="n">01</span>What I do
+					<span class="n">01</span>{work.label}
 				</p>
 				<h2 id="work-title" class="display reveal" use:reveal={90}>
 					<Rich text={work.heading} />
@@ -177,9 +177,10 @@
 	.g-figure {
 		margin: 12px 0 14px;
 		font-family: var(--serif);
-		font-size: clamp(2.5rem, 4vw, 3.5rem);
+		font-size: clamp(2rem, 3.2vw, 2.8rem);
 		line-height: 1;
 		letter-spacing: -0.01em;
+		white-space: nowrap;
 	}
 
 	.g-detail {

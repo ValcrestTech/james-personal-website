@@ -100,8 +100,8 @@
 			<img
 				src={portrait}
 				alt="Portrait of {site.name}"
-				width="1423"
-				height="1600"
+				width="1024"
+				height="1280"
 				fetchpriority={priority ? 'high' : 'auto'}
 				loading={priority ? 'eager' : 'lazy'}
 			/>
