@@ -17,6 +17,11 @@
 	--on-wave: #ebeae6;
 	--on-wave-muted: rgb(235 234 230 / 0.58);
 	--on-line: rgb(235 234 230 / 0.14);
+	/* gold accent: the numbers, the route line and the map */
+	--gold: #c9a96b;
+	--gold-soft: rgb(201 169 107 / 0.35);
+	--gold-ink: #8f6f35; /* gold that's readable on the light paper */
+
 	--wave-c: #5e5e5a; /* the grey shading on the dark shapes */
 	--sheen-alpha: 0.32;
 	--rim-1: 0.05; /* soft light along the top edge of the dark shapes */
@@ -61,6 +66,8 @@
 	--line-strong: rgb(235 234 230 / 0.3);
 	--chip: rgb(235 234 230 / 0.06);
 	--chip-strong: rgb(235 234 230 / 0.11);
+
+	--gold-ink: #cdae72;
 
 	--wave-a: #20201f;
 	--wave-b: #393936;

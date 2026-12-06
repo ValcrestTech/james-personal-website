@@ -3,9 +3,11 @@
 	import { disclosures, site, work } from '#lib/content.ts';
 	import { reveal } from '#lib/reveal.ts';
 	import { paperRise } from '#lib/waves.ts';
+	import GulfMap from './GulfMap.svelte';
 	import PaperWave from './PaperWave.svelte';
 	import Rich from './Rich.svelte';
 	import Rings from './Rings.svelte';
+	import Route from './Route.svelte';
 
 	// faint sand-dune lines near the bottom of the section
 	const dunes = Array.from({ length: 14 }, (_, i) => {
@@ -71,15 +73,15 @@
 	</div>
 
 	<div class="wrap">
-		<ol class="rows">
-			{#each work.practice as item, i (item.title)}
-				<li class="reveal" use:reveal={i * 70}>
-					<span class="num">{String(i + 1).padStart(2, '0')}</span>
-					<h3>{item.title}</h3>
-					<p>{item.summary}</p>
-				</li>
-			{/each}
-		</ol>
+		<!-- Houston → the Gulf -->
+		<div class="map-wrap">
+			<GulfMap />
+		</div>
+
+		<!-- the four stops on one gold line -->
+		<div class="route-wrap">
+			<Route stops={work.route} />
+		</div>
 
 		<a class="more reveal" use:reveal href="/about">
 			Licenses, education and toolkit
@@ -127,9 +129,10 @@
 		margin-top: -1px;
 		padding: clamp(40px, 7vh, 90px) 0 clamp(150px, 16vw, 240px);
 		color: var(--on-wave);
+		/* soft glows kept away from the top edge, so it joins the section above without a seam */
 		background:
-			radial-gradient(45% 30% at 82% 12%, rgb(255 255 255 / 0.06), transparent 70%),
-			radial-gradient(40% 30% at 8% 78%, rgb(255 255 255 / 0.035), transparent 70%),
+			radial-gradient(40% 14% at 82% 22%, rgb(255 255 255 / 0.05), transparent 100%),
+			radial-gradient(40% 20% at 8% 78%, rgb(255 255 255 / 0.035), transparent 100%),
 			var(--wave-a);
 	}
 
@@ -287,65 +290,17 @@
 		opacity: 0.55;
 	}
 
-	/* ---- what I do ---- */
-	.rows li {
+	/* ---- map + route ---- */
+	.map-wrap {
 		position: relative;
-		display: grid;
-		grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1.15fr);
-		gap: 28px;
-		align-items: baseline;
-		padding: clamp(26px, 3vw, 38px) 0;
-		border-top: 1px solid var(--on-line);
+		z-index: 1;
+		margin-top: clamp(20px, 3vw, 40px);
 	}
 
-	.rows li:first-child {
-		border-top: 0;
-	}
-
-	.rows li:last-child {
-		border-bottom: 1px solid var(--on-line);
-	}
-
-	/* a line that draws across on hover */
-	.rows li::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		bottom: -1px;
-		width: 0;
-		height: 1px;
-		background: var(--on-wave);
-		transition: width 1s var(--ease);
-	}
-
-	.rows li:hover::after {
-		width: 100%;
-	}
-
-	.num {
-		font-family: var(--serif);
-		font-style: italic;
-		font-size: 1.2rem;
-		color: var(--on-wave-muted);
-	}
-
-	h3 {
-		font-family: var(--serif);
-		font-weight: 400;
-		font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-		line-height: 1.08;
-		transition: transform 0.8s var(--ease);
-	}
-
-	.rows li:hover h3 {
-		transform: translateX(10px);
-	}
-
-	.rows p {
-		max-width: 46ch;
-		font-size: 1rem;
-		line-height: 1.72;
-		color: var(--on-wave-muted);
+	.route-wrap {
+		position: relative;
+		z-index: 1;
+		margin-top: clamp(40px, 5vw, 72px);
 	}
 
 	/* ---- link to the About page ---- */
@@ -434,21 +389,6 @@
 
 		.facts div:nth-child(n + 3) {
 			border-top: 1px solid var(--on-line);
-		}
-
-		.rows li {
-			grid-template-columns: 52px minmax(0, 1fr);
-			gap: 10px 16px;
-		}
-
-		.rows p {
-			grid-column: 2;
-		}
-	}
-
-	@media (max-width: 560px) {
-		.rows li {
-			grid-template-columns: 38px minmax(0, 1fr);
 		}
 	}
 </style>

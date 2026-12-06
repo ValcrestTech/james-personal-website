@@ -13,7 +13,7 @@
 			<div class="head">
 				<div>
 					<p class="eyebrow reveal" use:reveal>
-						<span class="n">02</span>Writing
+						<span class="n">03</span>Writing
 					</p>
 					<h2 id="writing-title" class="display reveal" use:reveal={90}>
 						<Rich text={writing.heading} />

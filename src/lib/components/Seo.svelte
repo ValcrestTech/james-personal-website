@@ -23,5 +23,11 @@
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={url} />
 	<meta property="og:image" content={image} />
+	<meta property="og:image:width" content="1024" />
+	<meta property="og:image:height" content="1280" />
+	<meta property="og:image:alt" content="Portrait of {site.name}" />
 	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={image} />
 </svelte:head>

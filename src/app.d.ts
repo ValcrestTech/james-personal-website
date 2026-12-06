@@ -8,6 +8,9 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
+
+	/** The site's own web address, filled in when the site is built (see vite.config.ts). */
+	const __SITE_URL__: string;
 }
 
 export {};
