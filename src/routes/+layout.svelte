@@ -17,7 +17,7 @@
 
 	let { children }: LayoutProps = $props();
 
-	// which menu item is "current" (e.g. /contact/thanks still highlights Contact)
+	// which menu item is "current" (sub-pages highlight their parent)
 	const active = $derived.by(() => {
 		const path = page.url.pathname.replace(/\/$/, '') || '/';
 		if (path === '/') return '/';

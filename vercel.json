@@ -1,0 +1,22 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"routes": [
+		{
+			"src": "/(.*)",
+			"has": [{ "type": "host", "value": "james-personal-website-nine.vercel.app" }],
+			"status": 308,
+			"headers": { "Location": "https://www.jamesbakhit.com/$1" }
+		},
+		{
+			"src": "/(.*)",
+			"headers": {
+				"X-Content-Type-Options": "nosniff",
+				"Referrer-Policy": "strict-origin-when-cross-origin",
+				"Content-Security-Policy": "frame-ancestors 'self'"
+			},
+			"continue": true
+		},
+		{ "handle": "error" },
+		{ "src": "/(.*)", "status": 404, "dest": "/404" }
+	]
+}

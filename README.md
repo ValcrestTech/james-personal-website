@@ -19,15 +19,14 @@ All the text lives in one file: `src/lib/content.ts`.
 - Lines marked `DRAFT` were written for the site, not taken from the resume. James should approve them.
 - `pages` holds each page's browser-tab title and search description.
 - `profiles` holds the links search engines connect to James. Fill in `entoroBio` and `crunchbase` when those pages exist. Empty ones are skipped.
-- `site.url` is the web address. Update it if the domain isn't jamesbakhit.com.
-- The photo is `src/lib/assets/portrait.jpg`.
+- `site.url` is the web address. Search engines and link previews use it, so update it if the domain changes.
+- The photo is `src/lib/assets/portrait.jpg`. If you change it, also remake `portrait.webp`, `portrait-640.webp` and the link-preview picture `share.jpg` (1200x630) next to it.
 
-## Hosting (recommended: Netlify, free plan)
+## Hosting (Vercel)
 
-1. Create a Netlify site and upload the `build` folder (or connect the code).
-2. **Contact form:** Netlify picks the form up by itself. In Netlify → Forms → Form notifications, add an email notification to **jbakhit@entoro.com**.
-3. **Preview link:** Netlify gives every upload its own link, which you can send to James before launch.
-4. **Domain:** in Netlify → Domain management, add the domain, then change its DNS at the registrar (GoDaddy for jamesbakhit.com) to point to Netlify.
+Vercel builds and publishes the site from the `main` branch. `vercel.json` forwards the old vercel.app address to https://www.jamesbakhit.com, adds security headers and shows the "Page not found" page.
+
+There is no contact form: the Contact page shows James's email and phone.
 
 ## Before going live
 

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ContactForm from '#lib/components/ContactForm.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { contact, pages, profiles, site } from '#lib/content.ts';
@@ -10,21 +9,17 @@
 
 <PageHero num="04" label="Contact" title={contact.pageTitle} lede={contact.lede} />
 
-<section class="contact" aria-label="Contact form and details">
+<section class="contact" aria-label="Contact details">
 	<div class="wrap grid">
-		<div class="reveal" use:reveal>
-			<ContactForm />
+		<div class="direct reveal" use:reveal>
+			<h2>Email</h2>
+			<p class="big"><a href="mailto:{site.email}">{site.email}</a></p>
+			<h2>Phone</h2>
+			<p class="big"><a href={site.phoneHref}>{site.phone}</a></p>
+			<p class="note">{contact.emailNote}</p>
 		</div>
 
 		<aside class="details reveal" use:reveal={120}>
-			<div>
-				<h2>Email</h2>
-				<p><a href="mailto:{site.email}">{site.email}</a></p>
-			</div>
-			<div>
-				<h2>Phone</h2>
-				<p><a href={site.phoneHref}>{site.phone}</a></p>
-			</div>
 			<div>
 				<h2>Office</h2>
 				<p>{site.firm}<br />{site.office[0]}<br />{site.office[1]}</p>
@@ -75,6 +70,20 @@
 		margin-top: 8px;
 		font-size: 1rem;
 		line-height: 1.7;
+	}
+
+	.big {
+		margin: 12px 0 40px;
+		font-family: var(--serif);
+		font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+		line-height: 1.2;
+		overflow-wrap: anywhere;
+	}
+
+	.note {
+		max-width: 60ch;
+		font-size: 0.82rem;
+		color: var(--muted);
 	}
 
 	a {
