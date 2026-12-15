@@ -6,11 +6,14 @@
 	import portrait from '#lib/assets/portrait.jpg';
 	import { profiles, site } from '#lib/content.ts';
 
-	const schema = {
-		'@context': 'https://schema.org',
+	const home = `${site.url}/`;
+	const personId = `${home}#person`;
+
+	const person = {
 		'@type': 'Person',
+		'@id': personId,
 		name: site.name,
-		url: site.url,
+		url: home,
 		image: new URL(portrait, site.url).href,
 		jobTitle: site.role,
 		worksFor: {
@@ -37,6 +40,27 @@
 		sameAs: [profiles.linkedin, profiles.entoroBio, profiles.brokercheck, profiles.crunchbase].filter(
 			Boolean
 		)
+	};
+
+	const schema = {
+		'@context': 'https://schema.org',
+		'@graph': [
+			person,
+			{
+				'@type': 'WebSite',
+				'@id': `${home}#website`,
+				url: home,
+				name: site.name,
+				publisher: { '@id': personId }
+			},
+			{
+				'@type': 'ProfilePage',
+				'@id': `${home}#profile`,
+				url: home,
+				isPartOf: { '@id': `${home}#website` },
+				mainEntity: { '@id': personId }
+			}
+		]
 	};
 
 	// "<" is escaped so the data can never close the tag early

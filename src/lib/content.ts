@@ -9,9 +9,8 @@
 
 export const site = {
 	// The site's own web address, used for link previews and search engines.
-	// Filled in automatically when the site is built on Vercel: the vercel.app address now,
-	// and the custom domain once it's connected (see vite.config.ts).
-	url: __SITE_URL__,
+	// Keep the www: jamesbakhit.com forwards to it. No slash at the end.
+	url: 'https://www.jamesbakhit.com',
 
 	name: 'James Bakhit',
 	firstName: 'James',
@@ -100,8 +99,9 @@ export const nav = [
 export const pages = {
 	home: {
 		title: 'James Bakhit | Registered Representative, Entoro Securities',
-		// PLAN
-		description: 'Capital and a direct line into the Gulf for US energy, water and defense companies.'
+		// DRAFT
+		description:
+			'James Bakhit, Registered Representative at Entoro Securities in Houston. Capital and a line into the Gulf for US energy, water and defense companies.'
 	},
 	about: {
 		title: 'About James Bakhit | Entoro Securities, Houston',
@@ -264,6 +264,6 @@ export const contact = {
 	heading: "Let's talk about *what you're building.*", // DRAFT — footer call-to-action
 	pageTitle: "Let's *talk.*", // DRAFT
 	lede: "Send a note about what you're building and where you want to grow, and James will get back to you.", // PLAN
-	formNote:
+	emailNote:
 		"Please don't include account numbers or other sensitive details. Messages go to James's Entoro email and may be reviewed and kept by the firm."
 };

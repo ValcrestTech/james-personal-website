@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import portrait from '#lib/assets/portrait.jpg';
+	import portraitWebp from '#lib/assets/portrait.webp';
+	import portraitSmall from '#lib/assets/portrait-640.webp';
 	import { site } from '#lib/content.ts';
 
 	/** priority: load the photo straight away (use on the first screen only) */
@@ -97,14 +99,21 @@
 
 	<div class="blob-wrap">
 		<div class="blob">
-			<img
-				src={portrait}
-				alt="Portrait of {site.name}"
-				width="1024"
-				height="1280"
-				fetchpriority={priority ? 'high' : 'auto'}
-				loading={priority ? 'eager' : 'lazy'}
-			/>
+			<picture>
+				<source
+					type="image/webp"
+					srcset="{portraitSmall} 640w, {portraitWebp} 1024w"
+					sizes="(max-width: 960px) 72vw, 490px"
+				/>
+				<img
+					src={portrait}
+					alt="Portrait of {site.name}"
+					width="1024"
+					height="1280"
+					fetchpriority={priority ? 'high' : 'auto'}
+					loading={priority ? 'eager' : 'lazy'}
+				/>
+			</picture>
 		</div>
 	</div>
 </div>
@@ -155,6 +164,10 @@
 		overflow: hidden;
 		clip-path: url(#portrait-shape);
 		background: var(--wave-b);
+	}
+
+	picture {
+		display: contents;
 	}
 
 	.blob img {

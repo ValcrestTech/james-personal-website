@@ -40,7 +40,8 @@
 
 					<div class="text">
 						<p class="kicker">Part {part.numeral}</p>
-						<h3>{part.title}</h3>
+						<!-- on the Writing page the parts sit directly under the page title -->
+						<svelte:element this={preview ? 'h3' : 'h2'} class="part-title">{part.title}</svelte:element>
 						<p class="sum">{part.summary}</p>
 					</div>
 				</article>
@@ -176,7 +177,7 @@
 		color: var(--on-wave-muted);
 	}
 
-	h3 {
+	.part-title {
 		margin: 14px 0 14px;
 		font-family: var(--serif);
 		font-weight: 400;

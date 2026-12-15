@@ -59,7 +59,7 @@
 							/>
 						</svg>
 					</a>
-					<a class="form-link" href="/contact">Or send a message</a>
+					<a class="form-link" href="/contact">All contact details</a>
 				</div>
 			{:else}
 				<h2 id="contact-title" class="sr-only">Contact details</h2>
